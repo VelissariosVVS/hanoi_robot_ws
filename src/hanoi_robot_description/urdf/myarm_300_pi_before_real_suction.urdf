@@ -1,0 +1,351 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="myarm_300_pi">
+
+  <xacro:property name="width" value=".2" />
+
+  <link name="base">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/base.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 0" rpy="0 0 0"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/base.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 0" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <link name="joint1">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j1.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.085" rpy="0 0 0"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j1.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.085" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <link name="joint2">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j2.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 0.0" rpy="3.14159 0 -1.5708"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j2.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 0.0" rpy="3.14159 0 -1.5708"/>
+    </collision>
+  </link>
+
+  <link name="joint3">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j3.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.054" rpy="0 0 0"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j3.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.054" rpy="0 0 0"/>
+    </collision>
+  </link>
+
+  <link name="joint4">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j4.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 0" rpy="0 0 -1.5708"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j4.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 0" rpy="0 0 -1.5708"/>
+    </collision>
+  </link>
+
+  <link name="joint5">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j5.dae"/>
+      </geometry>
+      <origin xyz="0 0.00 -0.051" rpy="0 0 3.14159"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j5.dae"/>
+      </geometry>
+      <origin xyz="0 0.00 -0.051" rpy="0 0 3.14159"/>
+    </collision>
+  </link>
+
+  <link name="joint6">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j6.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.0" rpy="0 0 -1.5708"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j6.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.0" rpy="0 0 -1.5708"/>
+    </collision>
+  </link>
+
+  <link name="joint7">
+    <visual>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j7.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.009" rpy="0 0 -1.5708"/>
+    </visual>
+
+    <collision>
+      <geometry>
+        <mesh filename="package://hanoi_robot_description/meshes/myarm_300_pi/j7.dae"/>
+      </geometry>
+      <origin xyz="0.0 0 -0.009" rpy="0 0 -1.5708"/>
+    </collision>
+  </link>
+
+  <!--
+    Provisional suction end-effector used for simulation.
+
+    Physical mounting convention:
+
+        joint7 local +Z
+              |
+              v
+        suction assembly
+              |
+              v
+            tool0
+
+    The suction assembly has a provisional length
+    of 0.050 m and radius of 0.008 m.
+
+    These dimensions are project simulation assumptions,
+    not manufacturer specifications.
+
+    When the real suction pump is installed, the measured
+    physical TCP must replace these provisional values.
+  -->
+  <link name="suction_cup">
+
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.008" length="0.050"/>
+      </geometry>
+
+      <material name="suction_material">
+        <color rgba="0.15 0.15 0.15 1.0"/>
+      </material>
+    </visual>
+
+  </link>
+
+  <!--
+    Semantic Tool Center Point.
+
+    tool0 is the suction contact point.
+
+    It is located 0.050 m along the local +Z axis
+    of joint7.
+
+    For side suction, motion planning will rotate
+    this tool frame so that local +Z points horizontally
+    toward the disk.
+  -->
+  <link name="tool0"/>
+
+  <joint name="joint1_to_base" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-2.7925"
+      upper="2.7925"
+      velocity="1.0"/>
+    <parent link="base"/>
+    <child link="joint1"/>
+    <origin xyz="0 0 0.165" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="joint2_to_joint1" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-1.2217"
+      upper="2.0071"
+      velocity="1.0"/>
+    <parent link="joint1"/>
+    <child link="joint2"/>
+    <origin xyz="0 0 0" rpy="-1.5708 0 0"/>
+  </joint>
+
+  <joint name="joint3_to_joint2" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-2.9670"
+      upper="2.9670"
+      velocity="1.0"/>
+    <parent link="joint2"/>
+    <child link="joint3"/>
+    <origin xyz="0 -0.11 0" rpy="1.5708 0 0"/>
+  </joint>
+
+  <joint name="joint4_to_joint3" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-1.9722"
+      upper="1.3089"
+      velocity="1.0"/>
+    <parent link="joint3"/>
+    <child link="joint4"/>
+    <origin xyz="0.0 0 0.0" rpy="-1.5708 0 3.14159"/>
+  </joint>
+
+  <joint name="joint5_to_joint4" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-2.9670"
+      upper="2.9670"
+      velocity="1.0"/>
+    <parent link="joint4"/>
+    <child link="joint5"/>
+    <origin xyz="0 -0.126 0" rpy="1.5708 0 0"/>
+  </joint>
+
+  <joint name="joint6_to_joint5" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-2.0071"
+      upper="2.0071"
+      velocity="1.0"/>
+    <parent link="joint5"/>
+    <child link="joint6"/>
+    <origin xyz="0 0.0 0" rpy="-1.5708 0 0"/>
+  </joint>
+
+  <joint name="joint7_to_joint6" type="revolute">
+    <axis xyz="0 0 1"/>
+    <limit
+      effort="1000.0"
+      lower="-3.14159"
+      upper="3.14159"
+      velocity="1.0"/>
+    <parent link="joint6"/>
+    <child link="joint7"/>
+    <origin xyz="0 -0.056 0" rpy="1.5708 0 0"/>
+  </joint>
+
+  <joint name="suction_cup_fixed_joint" type="fixed">
+    <parent link="joint7"/>
+    <child link="suction_cup"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <joint name="tool0_fixed_joint" type="fixed">
+    <parent link="suction_cup"/>
+    <child link="tool0"/>
+    <origin xyz="0 0 0.050" rpy="0 0 0"/>
+  </joint>
+
+  <!--
+    ros2_control configuration used for offline testing.
+
+    GenericSystem is mock hardware. It will later be replaced by the
+    actual myArm 300 Pi hardware interface when the real robot is used.
+  -->
+  <ros2_control name="MyArm300PiSystem" type="system">
+
+    <hardware>
+      <plugin>mock_components/GenericSystem</plugin>
+    </hardware>
+
+    <joint name="joint1_to_base">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint2_to_joint1">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint3_to_joint2">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint4_to_joint3">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint5_to_joint4">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint6_to_joint5">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="joint7_to_joint6">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+  </ros2_control>
+
+</robot>
