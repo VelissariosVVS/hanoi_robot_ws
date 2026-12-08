@@ -1,0 +1,36 @@
+Trajectory segmentation reading list
+
+Search terms
+- Joint-space waypoint selection
+- Path shortcutting
+- Discrete collision checking
+- Point-to-point trajectory planning
+- MoveIt Task Constructor stages
+
+1. Steven M. LaValle, Planning Algorithms, section 5.3.4,
+   “Checking a Path Segment”
+   Learn how to check motion between two configurations and why finite
+   collision samples can miss a collision.
+   https://msl.cs.illinois.edu/~lavalle/planning/book.html
+
+2. Open Motion Planning Library (OMPL), PathSimplifier
+   Look for reduceVertices to see how a planner can skip intermediate
+   waypoints after checking the proposed shortcut.
+   https://ompl.kavrakilab.org/PathSimplifier_8cpp_source.html
+
+3. Kevin M. Lynch and Frank C. Park, Modern Robotics, sections 9.1–9.2,
+   “Point-to-Point Trajectories”
+   Learn how a geometric path and its time scaling define a trajectory.
+   https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/
+
+4. Michael Görner, Robert Haschke, Helge Ritter, and Jianwei Zhang,aa
+   “MoveIt! Task Constructor for Task-Level Motion Planning” (ICRA 2019)
+   Learn how MoveIt combines stages such as approach, descent, lift,
+   and retreat into a complete manipulation plan.
+   https://noah.nrw/ubbihs/download/pdf/5137431
+
+Connection to our Hanoi workflow
+Keep the MTC stage endpoints and select additional waypoints within each
+stage. Check the motion between consecutive targets, including sampled
+poses where joints progress at different rates. On the Pi, send each
+joint target and wait for feedback to settle before advancing.

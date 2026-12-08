@@ -1,0 +1,42 @@
+{
+  "queries": 300,
+  "valid": 300,
+  "missing_or_invalid": 0,
+  "first_response_s": 0.01258197599986488,
+  "last_response_s": 29.954890919999798,
+  "observed_rate_hz": 9.985869845882942,
+  "valid_query_latency_ms": {
+    "mean": 13.437,
+    "median": 13.036,
+    "p95": 17.279,
+    "min": 9.249,
+    "max": 17.831,
+    "sample_sd": 2.204
+  },
+  "valid_response_interval_ms": {
+    "mean": 100.142,
+    "median": 100.398,
+    "p95": 105.012,
+    "min": 94.894,
+    "max": 105.089,
+    "sample_sd": 3.862
+  },
+  "first_angles_deg": [
+    -92.63,
+    88.59,
+    2.19,
+    -82.7,
+    -8.96,
+    -8.96,
+    87.18
+  ],
+  "peak_to_peak_deg": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ]
+}

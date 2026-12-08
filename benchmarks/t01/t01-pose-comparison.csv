@@ -1,0 +1,7 @@
+pose,trial,source,queries,valid,invalid,observed_rate_hz,latency_median_ms,latency_p95_ms,interval_median_ms,interval_p95_ms,interval_max_ms,joint_1_first_deg,joint_2_first_deg,joint_3_first_deg,joint_4_first_deg,joint_5_first_deg,joint_6_first_deg,joint_7_first_deg,joint_1_peak_to_peak_deg,joint_2_peak_to_peak_deg,joint_3_peak_to_peak_deg,joint_4_peak_to_peak_deg,joint_5_peak_to_peak_deg,joint_6_peak_to_peak_deg,joint_7_peak_to_peak_deg
+Bent,1,t01-stationary-20261203-144945.jsonl,300,300,0,9.986,13.036,17.279,100.398,105.012,105.089,-92.63,88.59,2.19,-82.7,-8.96,-8.96,87.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bent,2,t01-current-pose-trial-02.jsonl,300,300,0,9.988,13.107,17.411,100.245,105.038,105.983,-92.63,88.59,2.19,-82.7,-8.96,-8.96,87.18,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Bent,3,t01-current-pose-trial-03.jsonl,300,300,0,9.988,13.054,17.341,100.377,105.038,105.221,-92.63,88.59,2.19,-82.7,-8.96,-8.96,87.18,0.09,0.0,0.0,0.0,0.0,0.09,0.0
+Extended,1,t01-extended-pose-trial-01.jsonl,300,300,0,9.988,13.042,17.324,100.334,105.025,105.069,-92.37,89.47,2.19,-14.06,-9.31,-9.31,87.53,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Extended,2,t01-extended-pose-trial-02.jsonl,300,300,0,9.988,13.086,17.253,100.576,105.031,105.267,-92.37,89.47,2.19,-14.06,-9.31,-9.31,87.53,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Extended,3,t01-extended-pose-trial-03.jsonl,300,300,0,9.988,13.084,17.263,100.654,105.028,105.195,-92.37,89.47,2.19,-14.06,-9.31,-9.31,87.53,0.0,0.0,0.0,0.0,0.0,0.0,0.0

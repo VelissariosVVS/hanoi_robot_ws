@@ -1,0 +1,24 @@
+{
+  "feedback_samples": 31,
+  "sdk_call_ms": 12.553,
+  "first_j1_change_s": 0.285646,
+  "first_j1_in_tolerance_s": 0.675722,
+  "first_j2_change_s": 0.155704,
+  "final_error_deg": [
+    0.42,
+    0.97,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "dispatch_to_result_s": 2.024566,
+  "result": {
+    "event": "result",
+    "monotonic_sec": 7012.520066115,
+    "status": "failed",
+    "error": "Waypoint 1 did not settle before its deadline",
+    "stop_requested": true
+  }
+}

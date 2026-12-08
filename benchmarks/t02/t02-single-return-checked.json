@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "robot_model": "myarm_300_pi",
+  "trajectory": {
+    "joint_names": [
+      "joint1_to_base",
+      "joint2_to_joint1",
+      "joint3_to_joint2",
+      "joint4_to_joint3",
+      "joint5_to_joint4",
+      "joint6_to_joint5",
+      "joint7_to_joint6"
+    ],
+    "points": [
+      {
+        "positions": [
+          -1.6121606300671623,
+          1.5615460817593265,
+          0.03822271061867582,
+          -0.24539329283040273,
+          -0.1624901533606721,
+          -0.1624901533606721,
+          1.5276866942706366
+        ],
+        "velocities": [],
+        "accelerations": [],
+        "effort": [],
+        "time_from_start": {
+          "sec": 0,
+          "nanosec": 0
+        }
+      },
+      {
+        "positions": [
+          -1.6183709335589556,
+          1.5462478413723661,
+          0.0400738655125551,
+          -0.30517991161245495,
+          -0.16792070936122339,
+          -0.15667219951967748,
+          1.531303870498334
+        ],
+        "velocities": [],
+        "accelerations": [],
+        "effort": [],
+        "time_from_start": {
+          "sec": 1,
+          "nanosec": 0
+        }
+      }
+    ]
+  },
+  "motion_mode": "first_ring_approach_segments"
+}

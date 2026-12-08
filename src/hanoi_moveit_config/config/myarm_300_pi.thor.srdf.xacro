@@ -1,0 +1,45 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="myarm_300_pi">
+    <xacro:include filename="myarm_300_pi.srdf"/>
+    <group_state name="thor_start" group="arm">
+        <joint name="joint1_to_base" value="-0.03525565089"/>
+        <joint name="joint2_to_joint1" value="0.213104701669"/>
+        <joint name="joint3_to_joint2" value="0.164060949687"/>
+        <joint name="joint4_to_joint3" value="-0.739321471145"/>
+        <joint name="joint5_to_joint4" value="-0.073478361509"/>
+        <joint name="joint6_to_joint5" value="-2.004859711766"/>
+        <joint name="joint7_to_joint6" value="-0.814370628981"/>
+    </group_state>
+    <group_state name="thor_return_via" group="arm">
+        <joint name="joint1_to_base" value="-0.03525565089"/>
+        <joint name="joint2_to_joint1" value="0.282917871749"/>
+        <joint name="joint3_to_joint2" value="0.164060949687"/>
+        <joint name="joint4_to_joint3" value="-0.739321471145"/>
+        <joint name="joint5_to_joint4" value="-0.073478361509"/>
+        <joint name="joint6_to_joint5" value="-2.004859711766"/>
+        <joint name="joint7_to_joint6" value="-0.814370628981"/>
+    </group_state>
+    <group name="thor_gripper">
+        <joint name="gripperbase_to_armgearright"/>
+        <joint name="gripperbase_to_armgearleft"/>
+        <joint name="gripperbase_to_armsimpleright"/>
+        <joint name="gripperbase_to_armsimpleleft"/>
+        <joint name="armgearright_to_fingerright"/>
+        <joint name="armgearleft_to_fingerleft"/>
+    </group>
+    <group_state name="let" group="thor_gripper">
+        <joint name="gripperbase_to_armgearright" value="-1.383997582760"/>
+    </group_state>
+    <end_effector name="thor_gripper" parent_link="end_effector_link" group="thor_gripper" parent_group="arm"/>
+    <disable_collisions link1="gripper_base" link2="joint7" reason="Adjacent"/>
+    <xacro:macro name="gripper_linkage_contacts" params="side">
+        <disable_collisions link1="gripper_base" link2="gripper_finger_${side}" reason="Thor linkage"/>
+        <disable_collisions link1="gripper_base" link2="gripper_arm_gear_${side}" reason="Adjacent"/>
+        <disable_collisions link1="gripper_base" link2="gripper_arm_simple_${side}" reason="Adjacent"/>
+        <disable_collisions link1="gripper_arm_gear_${side}" link2="gripper_arm_simple_${side}" reason="Linkage"/>
+        <disable_collisions link1="gripper_finger_${side}" link2="gripper_arm_gear_${side}" reason="Adjacent"/>
+        <disable_collisions link1="gripper_finger_${side}" link2="gripper_arm_simple_${side}" reason="Adjacent"/>
+    </xacro:macro>
+    <xacro:gripper_linkage_contacts side="left"/>
+    <xacro:gripper_linkage_contacts side="right"/>
+</robot>

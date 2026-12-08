@@ -1,0 +1,40 @@
+{
+  "requests": 227,
+  "valid": 226,
+  "failed": [
+    {
+      "request_s": 10.593632649999563,
+      "received_s": 11.595084172999123,
+      "http_round_trip_ms": 1001.4515229995595,
+      "feedback": null,
+      "error": "timed out"
+    }
+  ],
+  "first_request_s": 0.00019638499907159712,
+  "last_response_s": 30.01517957499891,
+  "request_start_intervals_ms": {
+    "min": 100.073,
+    "median": 100.156,
+    "p95": 350.311,
+    "max": 1001.618
+  },
+  "valid_http_over_100ms": 44,
+  "HTTP round trip (ms)": {
+    "min": 26.113,
+    "median": 44.48,
+    "p95": 314.407,
+    "max": 820.326
+  },
+  "Latest Pi query (ms)": {
+    "min": 13.896,
+    "median": 14.846,
+    "p95": 15.017,
+    "max": 15.915
+  },
+  "Sample age on Pi (ms)": {
+    "min": 16.128,
+    "median": 69.491,
+    "p95": 127.006,
+    "max": 129.359
+  }
+}

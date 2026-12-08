@@ -1,46 +1,40 @@
+from pathlib import Path
+
+from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
 from launch_ros.actions import Node
-from ament_index_python.packages import get_package_share_directory
-import os
-
+import xacro
 
 def generate_launch_description():
-    package_share = get_package_share_directory(
-        'hanoi_robot_description'
+    package_directory = Path(
+        get_package_share_directory("hanoi_robot_description")
     )
 
-    urdf_file = os.path.join(
-        package_share,
-        'urdf',
-        'myarm_300_pi.urdf'
+    urdf_path = package_directory / "urdf" / "myarm_300_pi.urdf"
+    robot_description = xacro.process_file(str(urdf_path)).toxml()
+
+    robot_state_publisher_node = Node(
+        package="robot_state_publisher",
+        executable="robot_state_publisher",
+        output="screen",
+        parameters=[{"robot_description": robot_description}],
     )
 
-    rviz_config = os.path.join(
-        package_share,
-        'rviz',
-        'display.rviz'
+    joint_state_publisher_gui = Node(
+        package="joint_state_publisher_gui",
+        executable="joint_state_publisher_gui",
+        output="screen",
+        parameters=[{"robot_description": robot_description}],
     )
 
-    with open(urdf_file, 'r') as file:
-        robot_description = file.read()
+    rviz = Node(
+        package="rviz2",
+        executable="rviz2",
+        output="screen",
+    )
 
     return LaunchDescription([
-        Node(
-            package='robot_state_publisher',
-            executable='robot_state_publisher',
-            parameters=[
-                {'robot_description': robot_description}
-            ]
-        ),
-
-        Node(
-            package='joint_state_publisher_gui',
-            executable='joint_state_publisher_gui'
-        ),
-
-        Node(
-            package='rviz2',
-            executable='rviz2',
-            arguments=['-d', rviz_config]
-        )
+        robot_state_publisher_node,
+        joint_state_publisher_gui,
+        rviz
     ])

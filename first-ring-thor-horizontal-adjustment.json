@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "robot_model": "myarm_300_pi",
+  "trajectory": {
+    "header": {
+      "stamp": {
+        "sec": 0,
+        "nanosec": 0
+      },
+      "frame_id": "world"
+    },
+    "joint_names": [
+      "joint1_to_base",
+      "joint2_to_joint1",
+      "joint3_to_joint2",
+      "joint4_to_joint3",
+      "joint5_to_joint4",
+      "joint6_to_joint5",
+      "joint7_to_joint6"
+    ],
+    "points": [
+      {
+        "positions": [
+          0.16563174601426187,
+          0.6166248247295966,
+          1.013861762483506,
+          -0.808261976598574,
+          -0.636521578202332,
+          -1.8591247192243598,
+          -0.714712328691678
+        ],
+        "time_from_start": {
+          "sec": 0,
+          "nanosec": 0
+        }
+      },
+      {
+        "positions": [
+          0.1793887895774262,
+          0.632728599483131,
+          1.0062609029354146,
+          -0.7800626327562878,
+          -0.6489717096153089,
+          -1.8669776271453125,
+          -0.7260990612473878
+        ],
+        "time_from_start": {
+          "sec": 0,
+          "nanosec": 281993439
+        }
+      }
+    ]
+  },
+  "motion_mode": "first_ring_approach_segments"
+}

@@ -1,22 +1,7 @@
-# ROS 2 / colcon generated directories
-build/
-install/
-log/
-
-# Python
+/build/
+/install/
+/log/
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
 
-# Editors
-.vscode/
-.idea/
-*.swp
-*~
-
-# OS
-.DS_Store
-
-# Temporary files
-*.tmp
-*.log
+/SESSION_HISTORY.md
