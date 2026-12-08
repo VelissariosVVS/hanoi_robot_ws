@@ -1,0 +1,35 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50
+    robot_description: |
+      <robot name="trajectory_link_test">
+        <link name="base"/>
+        <link name="moving_link"/>
+        <joint name="test_joint" type="revolute">
+          <parent link="base"/>
+          <child link="moving_link"/>
+          <axis xyz="0 0 1"/>
+          <limit lower="-1.0" upper="1.0" effort="1.0" velocity="1.0"/>
+        </joint>
+        <ros2_control name="GalacticMockSystem" type="system">
+          <hardware>
+            <plugin>fake_components/GenericSystem</plugin>
+          </hardware>
+          <joint name="test_joint">
+            <command_interface name="position"/>
+            <state_interface name="position">
+              <param name="initial_value">0.0</param>
+            </state_interface>
+          </joint>
+        </ros2_control>
+      </robot>
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+    mock_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+mock_arm_controller:
+  ros__parameters:
+    joints: [test_joint]
+    command_interfaces: [position]
+    state_interfaces: [position]
