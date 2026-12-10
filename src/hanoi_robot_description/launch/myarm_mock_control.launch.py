@@ -19,7 +19,9 @@ def generate_launch_description():
     )
 
     return LaunchDescription([
-        DeclareLaunchArgument("controllers_file"),
+        DeclareLaunchArgument("controllers_file", default_value=PathJoinSubstitution([
+            FindPackageShare("hanoi_robot_description"), "config", "myarm_mock_controllers.yaml",
+        ])),
         Node(
             package="controller_manager",
             executable="ros2_control_node",

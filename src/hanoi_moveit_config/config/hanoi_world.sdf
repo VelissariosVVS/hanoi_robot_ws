@@ -1,0 +1,241 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="hanoi">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics" />
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <light name="sun" type="directional">
+      <pose>0 0 10 0 0 0</pose>
+      <direction>-0.5 0.1 -0.9</direction>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <cast_shadows>true</cast_shadows>
+    </light>
+    <model name="supporting_surface">
+      <static>true</static>
+      <pose>0 0 -0.025 0 0 0</pose>
+      <link name="body">
+        <collision name="supporting_surface_collision">
+          <geometry>
+            <box>
+              <size>2 2 0.05</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="supporting_surface_visual">
+          <geometry>
+            <box>
+              <size>2 2 0.05</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.7 0.7 0.7 1</ambient>
+            <diffuse>0.7 0.7 0.7 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="robot_platform">
+      <static>true</static>
+      <pose>0 0 0.036 0 0 0</pose>
+      <link name="body">
+        <collision name="robot_platform_collision">
+          <geometry>
+            <box>
+              <size>0.193 0.193 0.072</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="robot_platform_visual">
+          <geometry>
+            <box>
+              <size>0.193 0.193 0.072</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.25 0.25 0.28 1</ambient>
+            <diffuse>0.25 0.25 0.28 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="hanoi_table">
+      <static>true</static>
+      <pose>0.23 0 0.05 0 0 0</pose>
+      <link name="body">
+        <collision name="hanoi_table_collision">
+          <geometry>
+            <box>
+              <size>0.2 0.3 0.1</size>
+            </box>
+          </geometry>
+        </collision>
+        <visual name="hanoi_table_visual">
+          <geometry>
+            <box>
+              <size>0.2 0.3 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <ambient>0.55 0.35 0.18 1</ambient>
+            <diffuse>0.55 0.35 0.18 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="peg_left">
+      <static>true</static>
+      <pose>0.19 0.1 0.14 0 0 0</pose>
+      <link name="body">
+        <collision name="peg_left_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.0065</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="peg_left_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.0065</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.65 0.4 1</ambient>
+            <diffuse>0.8 0.65 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="peg_middle">
+      <static>true</static>
+      <pose>0.19 0.0 0.14 0 0 0</pose>
+      <link name="body">
+        <collision name="peg_middle_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.0065</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="peg_middle_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.0065</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.65 0.4 1</ambient>
+            <diffuse>0.8 0.65 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="peg_right">
+      <static>true</static>
+      <pose>0.19 -0.1 0.14 0 0 0</pose>
+      <link name="body">
+        <collision name="peg_right_collision">
+          <geometry>
+            <cylinder>
+              <radius>0.0065</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+        </collision>
+        <visual name="peg_right_visual">
+          <geometry>
+            <cylinder>
+              <radius>0.0065</radius>
+              <length>0.08</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <ambient>0.8 0.65 0.4 1</ambient>
+            <diffuse>0.8 0.65 0.4 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ring_large">
+      <static>true</static>
+      <pose>0.19 0.1 0.11 0 0 0</pose>
+      <link name="body">
+        <collision name="ring_large_collision">
+          <geometry>
+            <mesh>
+              <uri>package://hanoi_moveit_config/config/meshes/ring_large.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ring_large_visual">
+          <geometry>
+            <mesh>
+              <uri>package://hanoi_moveit_config/config/meshes/ring_large.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.2 0.35 0.9 1</ambient>
+            <diffuse>0.2 0.35 0.9 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ring_medium">
+      <static>true</static>
+      <pose>0.19 0.1 0.13 0 0 0</pose>
+      <link name="body">
+        <collision name="ring_medium_collision">
+          <geometry>
+            <mesh>
+              <uri>package://hanoi_moveit_config/config/meshes/ring_medium.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ring_medium_visual">
+          <geometry>
+            <mesh>
+              <uri>package://hanoi_moveit_config/config/meshes/ring_medium.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.2 0.8 0.3 1</ambient>
+            <diffuse>0.2 0.8 0.3 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="ring_small">
+      <static>true</static>
+      <pose>0.19 0.1 0.15 0 0 0</pose>
+      <link name="body">
+        <collision name="ring_small_collision">
+          <geometry>
+            <mesh>
+              <uri>package://hanoi_moveit_config/config/meshes/ring_small.stl</uri>
+            </mesh>
+          </geometry>
+        </collision>
+        <visual name="ring_small_visual">
+          <geometry>
+            <mesh>
+              <uri>package://hanoi_moveit_config/config/meshes/ring_small.stl</uri>
+            </mesh>
+          </geometry>
+          <material>
+            <ambient>0.9 0.2 0.2 1</ambient>
+            <diffuse>0.9 0.2 0.2 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

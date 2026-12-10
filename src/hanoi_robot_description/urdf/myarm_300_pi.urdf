@@ -16,7 +16,7 @@
   -->
 
 
-  <xacro:arg name="robot_platform_height" default="0.017"/>
+  <xacro:arg name="robot_platform_height" default="0.072"/>
 
   <!-- Fixed world frame -->
   <link name="world"/>

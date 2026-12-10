@@ -1,0 +1,12 @@
+--- a/visualization/CMakeLists.txt
++++ b/visualization/CMakeLists.txt
+@@ -11,6 +11,9 @@
+ find_package(rviz_common REQUIRED)
+ find_package(rviz_default_plugins REQUIRED)
+ find_package(rviz_ogre_vendor REQUIRED)
++
++# Galactic MoveIt's octomap headers include OGRE with an OGRE/ prefix.
++include_directories(SYSTEM "${rviz_ogre_vendor_DIR}/../../../opt/rviz_ogre_vendor/include")
+ 
+ # definition needed for boost/math/constants/constants.hpp included by Ogre to compile
+ add_definitions(-DBOOST_MATH_DISABLE_FLOAT128)

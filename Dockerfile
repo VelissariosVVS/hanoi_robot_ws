@@ -6,14 +6,26 @@ ADD --checksum=sha256:4a91c49af0d6f0016108b93698782b596c27ccd836937e18e0e36c3347
     /usr/share/keyrings/ros-galactic-mirror.gpg
 
 RUN chmod 0644 /usr/share/keyrings/ros-galactic-mirror.gpg \
+    && rm -f /etc/apt/sources.list.d/ros2-latest.list \
     && printf '%s\n' \
       'deb [arch=amd64 signed-by=/usr/share/keyrings/ros-galactic-mirror.gpg] https://rsync.osuosl.org/pub/ros2 focal main' \
       > /etc/apt/sources.list.d/ros-galactic-mirror.list \
-    && apt-get \
-      -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ros-galactic-mirror.list \
-      -o Dir::Etc::sourceparts=- update \
-    && apt-get \
-      -o Dir::Etc::sourcelist=/etc/apt/sources.list.d/ros-galactic-mirror.list \
-      -o Dir::Etc::sourceparts=- install -y --no-install-recommends \
-      ros-galactic-control-msgs=3.0.0-2focal.20221203.101833 \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+      build-essential git python3-colcon-common-extensions python3-yaml qtbase5-dev \
+      ros-galactic-backward-ros \
+      ros-galactic-control-msgs \
+      ros-galactic-joint-state-publisher-gui \
+      ros-galactic-moveit \
+      ros-galactic-rmw-cyclonedds-cpp \
+      ros-galactic-ros2-control \
+      ros-galactic-ros2-controllers \
+      ros-galactic-xacro \
     && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /opt/hanoi_ws
+COPY scripts/fetch_mtc.sh scripts/mtc-galactic-ogre.patch scripts/
+RUN scripts/fetch_mtc.sh
+COPY src/ src/
+COPY scripts/ scripts/
+RUN scripts/build_galactic.sh

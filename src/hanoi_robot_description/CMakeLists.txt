@@ -27,4 +27,6 @@ if(BUILD_TESTING)
   ament_lint_auto_find_test_dependencies()
 endif()
 
+install(FILES config/myarm_mock_controllers.yaml DESTINATION share/${PROJECT_NAME}/config)
+
 ament_package()

@@ -1,0 +1,6 @@
+.git
+build
+install
+log
+src/moveit_task_constructor
+**/__pycache__
