@@ -6,22 +6,37 @@ controller for the Wi-Fi experiment. The controller uses
 `fake_components/GenericSystem`. The Hanoi MTC launch files plan and publish
 solutions for inspection.
 
-The local Galactic checks passed for the direct seven-joint trajectory, MoveIt
-plan and execution, scene loading, and the MTC first-ring approach. The
-complete seven-transfer plans still need planner investigation.
+The mock mirrors commanded positions into joint states. It does not simulate
+loads, contact, or motor dynamics. The regular MoveIt launch controls the
+seven arm joints. The separate Thor preview includes gripper geometry.
+The complete seven-transfer plans still need planner investigation.
 
 ## Build and test on the laptop
 
 Build the laptop image from this checkout using Docker Engine.
 
 ```bash
-docker build -t hanoi-galactic:experiments .
+docker build -t hanoi-galactic:develop4 .
 ```
 
 Use the same Docker privileges used to build the previous Galactic image. The
 new image includes the workspace overlay, Galactic MoveIt, and MTC built from
 the pinned upstream Galactic revision. Docker fetches and builds MTC inside
 the image. The Pi builds only the robot description and mock controller.
+
+Run the headless check in a fresh container with only loopback networking.
+This keeps mock trajectory commands isolated from the lab network.
+
+```bash
+docker run --rm --network none hanoi-galactic:develop4 tests/check_mock.sh
+```
+
+The check requires both controllers to be active, sends a two-second
+`FollowJointTrajectory` goal, and asks MoveIt to plan and execute the return
+to zero. It checks all seven positions on `/joint_states` within 0.001 rad
+after each motion and loads the Hanoi scene. A failure exits nonzero and
+prints the launch log. This check covers the local mock only. It does not
+test the Pi, a hardware driver, RViz, or the seven-transfer planner.
 
 Start the container with the [Linux desktop command below](#rviz-on-the-linux-desktop).
 Inside the container, bring up the local mock and MoveIt.
@@ -38,9 +53,23 @@ in RViz to select the `arm` group, set the goal to the named `home` pose,
 and choose **Plan & Execute**. Use **Plan** alone to preview. Run the tests on
 the mock controller in this launch.
 
-In another container terminal, source the overlay and start the full Hanoi
-planning run. This launch loads the board scene. The MTC panel displays any
-solution that the planner finds.
+To distinguish a preview from execution, turn off **MotionPlanning → Planned
+Path → Loop Animation** and watch the scene robot. Choose `zero` to return.
+In another host terminal, enter the same container to inspect feedback and
+load the board without starting the task planner.
+
+```bash
+docker exec -it hanoi-galactic bash
+source /opt/hanoi_ws/install/setup.bash
+export ROS_DOMAIN_ID=43
+ros2 control list_controllers
+ros2 topic echo --qos-reliability best_effort /joint_states
+# Stop echo with Ctrl+C, then load the scene.
+ros2 run hanoi_moveit_config hanoi_scene.py
+```
+
+Optionally start the full Hanoi planning run in that second shell.
+The MTC panel displays any solution that the planner finds.
 
 ```bash
 source install/setup.bash
@@ -104,15 +133,17 @@ settings use domain 42, Cyclone DDS, and both Wi-Fi addresses as unicast peers.
 
 ## RViz on the Linux desktop
 
-Give the container access to
-the current X display and its authorization file when starting it.
+For local mock testing, use the desktop X socket and leave the network
+isolated. For the separate Pi experiment, replace `--network none` with
+`--network host` and omit `-e ROS_LOCALHOST_ONLY=1`.
 
 ```bash
-docker run --rm -it --name hanoi-galactic --network host \
+docker run --rm -it --name hanoi-galactic --network none \
+  --hostname "$(hostname)" -e ROS_LOCALHOST_ONLY=1 \
   -e DISPLAY -e QT_X11_NO_MITSHM=1 -e XAUTHORITY=/tmp/hanoi.xauth \
   -v /tmp/.X11-unix:/tmp/.X11-unix:ro \
   -v "${XAUTHORITY:-$HOME/.Xauthority}:/tmp/hanoi.xauth:ro" \
-  hanoi-galactic:experiments bash
+  hanoi-galactic:develop4 bash
 ```
 
 Launch MoveIt with `rviz:=true` and use the **Motion Planning Tasks** panel

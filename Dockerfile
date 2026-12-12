@@ -29,3 +29,4 @@ RUN scripts/fetch_mtc.sh
 COPY src/ src/
 COPY scripts/ scripts/
 RUN scripts/build_galactic.sh
+COPY tests/ tests/
