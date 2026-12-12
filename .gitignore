@@ -3,3 +3,5 @@
 /log/
 /src/moveit_task_constructor/
 __pycache__/
+
+/.venv/

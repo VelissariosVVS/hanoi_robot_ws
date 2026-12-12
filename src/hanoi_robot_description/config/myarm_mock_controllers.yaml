@@ -3,6 +3,8 @@ controller_manager:
     update_rate: 50
     joint_state_broadcaster:
       type: joint_state_broadcaster/JointStateBroadcaster
+    hand_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
     arm_controller:
       type: joint_trajectory_controller/JointTrajectoryController
 
@@ -16,5 +18,11 @@ arm_controller:
       - joint5_to_joint4
       - joint6_to_joint5
       - joint7_to_joint6
+    command_interfaces: [position]
+    state_interfaces: [position]
+
+hand_controller:
+  ros__parameters:
+    joints: [gripperbase_to_armgearright]
     command_interfaces: [position]
     state_interfaces: [position]

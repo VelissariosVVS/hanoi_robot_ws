@@ -17,3 +17,9 @@ moveit_simple_controller_manager:
       - joint5_to_joint4
       - joint6_to_joint5
       - joint7_to_joint6
+
+  hand_controller:
+    type: FollowJointTrajectory
+    action_ns: follow_joint_trajectory
+    default: True
+    joints: [gripperbase_to_armgearright]

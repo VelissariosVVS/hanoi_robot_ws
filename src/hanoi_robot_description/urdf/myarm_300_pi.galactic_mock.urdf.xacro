@@ -1,12 +1,19 @@
 <?xml version="1.0"?>
 <robot name="myarm_300_pi" xmlns:xacro="http://www.ros.org/wiki/xacro">
-  <xacro:include filename="$(find hanoi_robot_description)/urdf/myarm_300_pi.urdf"/>
+  <xacro:arg name="thor" default="false"/>
+  <xacro:if value="$(arg thor)">
+    <xacro:include filename="myarm_300_pi.thor.urdf.xacro"/>
+  </xacro:if>
+  <xacro:unless value="$(arg thor)">
+    <xacro:include filename="myarm_300_pi.urdf"/>
+  </xacro:unless>
 
-  <xacro:macro name="mock_joint" params="name">
+  <xacro:macro name="mock_joint" params="name initial:=0.0">
     <joint name="${name}">
+      <param name="initial_position">${initial}</param>
       <command_interface name="position"/>
       <state_interface name="position">
-        <param name="initial_value">0.0</param>
+        <param name="initial_value">${initial}</param>
       </state_interface>
     </joint>
   </xacro:macro>
@@ -22,5 +29,8 @@
     <xacro:mock_joint name="joint5_to_joint4"/>
     <xacro:mock_joint name="joint6_to_joint5"/>
     <xacro:mock_joint name="joint7_to_joint6"/>
+    <xacro:if value="$(arg thor)">
+      <xacro:mock_joint name="gripperbase_to_armgearright" initial="-1.383997582760"/>
+    </xacro:if>
   </ros2_control>
 </robot>

@@ -12,5 +12,5 @@ cleanup() {
     kill -INT "$launch_pid" 2>/dev/null || true
 }
 trap cleanup EXIT
-python3 -u tests/check_mock.py
 timeout 30 ros2 run hanoi_moveit_config hanoi_scene.py
+python3 -u tests/check_mock.py

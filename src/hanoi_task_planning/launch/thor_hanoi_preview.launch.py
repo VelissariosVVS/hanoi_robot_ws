@@ -18,17 +18,6 @@ def generate_launch_description():
     }
     parameters = planning_parameters(mappings)
     description = {"robot_description": parameters["robot_description"]}
-    # Acceleration limits in rad/s² for the powered joint and five mimic joints.
-    jaw_joints = (
-        "gripperbase_to_armgearright", "gripperbase_to_armgearleft",
-        "gripperbase_to_armsimpleright", "gripperbase_to_armsimpleleft",
-        "armgearright_to_fingerright", "armgearleft_to_fingerleft",
-    )
-    limits = parameters["robot_description_planning"]["joint_limits"]
-    limits.update({
-        joint: {"has_acceleration_limits": True, "max_acceleration": 2.0}
-        for joint in jaw_joints
-    })
     home = load_yaml("initial_positions.yaml")["initial_positions"]
     semantic = ElementTree.fromstring(parameters["robot_description_semantic"])
     let = semantic.find("group_state[@name='let']/joint")

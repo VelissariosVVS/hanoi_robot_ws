@@ -51,11 +51,25 @@ def planning_parameters(thor_mappings=None):
         },
         "planner_configs": {"RRTConnectkConfigDefault": {"type": "geometric::RRTConnect"}},
     }
+    joint_limits = load_yaml("joint_limits.yaml")
+    if thor_mappings is not None:
+        ompl["thor_gripper"] = ompl["arm"]
+        # Acceleration limits in rad/s² for the powered joint and five mimic joints.
+        jaw_joints = (
+            "gripperbase_to_armgearright", "gripperbase_to_armgearleft",
+            "gripperbase_to_armsimpleright", "gripperbase_to_armsimpleleft",
+            "armgearright_to_fingerright", "armgearleft_to_fingerleft",
+        )
+        limits = joint_limits["joint_limits"]
+        limits.update({
+            joint: {"has_acceleration_limits": True, "max_acceleration": 2.0}
+            for joint in jaw_joints
+        })
     return {
         **robot_description(thor_mappings),
         "robot_description_semantic": semantic_description(thor_mappings is not None),
         "robot_description_kinematics": load_yaml("kinematics.yaml"),
-        "robot_description_planning": load_yaml("joint_limits.yaml"),
+        "robot_description_planning": joint_limits,
         "planning_pipelines": ["ompl"],
         "default_planning_pipeline": "ompl",
         "ompl": ompl,

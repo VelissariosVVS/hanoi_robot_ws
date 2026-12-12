@@ -30,6 +30,9 @@
     <group_state name="let" group="thor_gripper">
         <joint name="gripperbase_to_armgearright" value="-1.383997582760"/>
     </group_state>
+    <group_state name="wide" group="thor_gripper">
+        <joint name="gripperbase_to_armgearright" value="-0.8"/>
+    </group_state>
     <end_effector name="thor_gripper" parent_link="end_effector_link" group="thor_gripper" parent_group="arm"/>
     <disable_collisions link1="gripper_base" link2="joint7" reason="Adjacent"/>
     <xacro:macro name="gripper_linkage_contacts" params="side">

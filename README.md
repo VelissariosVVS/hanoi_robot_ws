@@ -7,8 +7,10 @@ controller for the Wi-Fi experiment. The controller uses
 solutions for inspection.
 
 The mock mirrors commanded positions into joint states. It does not simulate
-loads, contact, or motor dynamics. The regular MoveIt launch controls the
-seven arm joints. The separate Thor preview includes gripper geometry.
+loads, contact, or motor dynamics. The local MoveIt launch controls the seven arm joints and
+one powered Thor joint. Five mimic joints follow the powered joint.
+Use `thor:=false` for the original arm-only model. The Pi mock and
+`local_mock:=false` default to arm-only operation.
 The complete seven-transfer plans still need planner investigation.
 
 ## Build and test on the laptop
@@ -31,10 +33,11 @@ This keeps mock trajectory commands isolated from the lab network.
 docker run --rm --network none hanoi-galactic:develop4 tests/check_mock.sh
 ```
 
-The check requires both controllers to be active, sends a two-second
-`FollowJointTrajectory` goal, and asks MoveIt to plan and execute the return
-to zero. It checks all seven positions on `/joint_states` within 0.001 rad
-after each motion and loads the Hanoi scene. A failure exits nonzero and
+The check loads the puzzle and requires both trajectory controllers and
+the joint state broadcaster to be active. It sends a two-second arm
+trajectory, uses MoveIt to return to zero and move to `home`, then moves
+the jaw to `wide` and back to `let`. It checks the commanded positions
+on `/joint_states` within 0.001 rad. A failure exits nonzero and
 prints the launch log. This check covers the local mock only. It does not
 test the Pi, a hardware driver, RViz, or the seven-transfer planner.
 
@@ -53,6 +56,14 @@ in RViz to select the `arm` group, set the goal to the named `home` pose,
 and choose **Plan & Execute**. Use **Plan** alone to preview. Run the tests on
 the mock controller in this launch.
 
+Switch **Planning Group** to `thor_gripper`. Set **Start State** to
+**current**, select `wide` and choose **Plan & Execute**. Repeat with
+`let` to restore the initial gap. The `hand_controller` accepts
+`FollowJointTrajectory` goals on `/hand_controller/follow_joint_trajectory`
+for `gripperbase_to_armgearright`. The arm keeps its seven-joint action
+at `/arm_controller/follow_joint_trajectory`. Moving the fingers alone
+does not attach a ring to the robot.
+
 To distinguish a preview from execution, turn off **MotionPlanning → Planned
 Path → Loop Animation** and watch the scene robot. Choose `zero` to return.
 In another host terminal, enter the same container to inspect feedback and
@@ -68,7 +79,9 @@ ros2 topic echo --qos-reliability best_effort /joint_states
 ros2 run hanoi_moveit_config hanoi_scene.py
 ```
 
-Optionally start the full Hanoi planning run in that second shell.
+The original arm-only MTC experiments require the matching model.
+For these, restart the MoveIt launch with `thor:=false` before running
+the following command in the second shell.
 The MTC panel displays any solution that the planner finds.
 
 ```bash
