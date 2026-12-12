@@ -13,6 +13,54 @@ Use `thor:=false` for the original arm-only model. The Pi mock and
 `local_mock:=false` default to arm-only operation.
 The complete seven-transfer plans still need planner investigation.
 
+## Watch all seven transfers in MuJoCo
+
+Use a **laptop terminal** in the repository root. The workspace already has
+a local Python environment on the development laptop. On a new checkout,
+create it once with Python 3.12.
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r simulation/requirements.txt
+```
+
+Open the interactive viewer with the following command. Close the window
+to exit after the final placement.
+
+```bash
+.venv/bin/python simulation/hanoi.py --view
+```
+
+Run the contact checks without a window or record a 3× speed MP4.
+
+```bash
+.venv/bin/python simulation/hanoi.py
+mkdir -p log
+MUJOCO_GL=egl .venv/bin/python simulation/hanoi.py --video log/hanoi-seven.mp4
+```
+
+The [MuJoCo experiment](simulation/hanoi.py) uses the myArm STL files,
+the Galactic Thor DAE meshes, its one driven hinge and five coupled
+hinges, the 112 mm TCP and the 72 mm platform. The model follows
+[MuJoCo Menagerie’s Panda example](https://github.com/google-deepmind/mujoco_menagerie/blob/main/franka_emika_panda/panda.xml)
+for implicit integration, joint coupling and separate contact geometry.
+The Thor assets retain their [original license](src/hanoi_robot_description/meshes/thor_gripper/LICENSE).
+
+The standalone solver samples 24 rim angles per transfer. It uses a 10°
+inclination and ranks reachable candidates by joint travel on one analytical
+IK branch. The fingers grip each free ring through contact. The run checks
+two-sided contact throughout the horizontal carry, lift clearance and all
+three ring positions after every release. It fails if a ring is more than
+5 mm from its expected center.
+
+This simulation runs independently of ROS and does not replay MTC output.
+MuJoCo uses convex finger contacts, segmented ring collisions, estimated
+masses, high-friction fingertips, gravity compensation and idealized servo
+gains. Robot self-contact is excluded. The short sleeve at the wrist is a
+visual representation of the fixed mount. Treat this as a test of the
+modeled geometry and contact assumptions. Real grip forces and friction
+still need measurement.
+
 ## Build and test on the laptop
 
 Build the laptop image from this checkout using Docker Engine.
