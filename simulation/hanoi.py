@@ -414,6 +414,7 @@ def set_camera(camera):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--approach", type=Path, help="replay an exported MTC arm approach JSON")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument(
         "--view", action="store_true", help="show the physics run in the interactive viewer"
@@ -462,7 +463,12 @@ def main():
                     time.sleep(max(0, started + data.time - time.monotonic()))
                     next_time += 1 / 30
 
-        run(model, centers, frame)
+        if args.approach:
+            from approach import replay
+
+            replay(model, args.approach, ARM, OPEN, frame)
+        else:
+            run(model, centers, frame)
         if args.view:
             while window.is_running():
                 window.sync()

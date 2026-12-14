@@ -1,19 +1,29 @@
-# Session handoff · 12 December 2026
+# Session handoff · 14 December 2026
 
 ## Start here next session
 
-Read this first, then follow [AGENTS.md](AGENTS.md). Check the working
-tree before summarizing progress to the user. A useful opening is
+The user prioritized testing MTC movements in MuJoCo before camera work.
+The eventual real robot must use ROS 2 controllers and the
+`control_msgs/action/FollowJointTrajectory` actions for the arm and hand.
+Keep hardware offline unless explicitly requested.
 
-> Last session the MuJoCo myArm solved all seven transfers with the Thor
-> fingers. It still reads simulated object positions. The separate Galactic
-> MTC experiment reached four transfers. We found the real board's ArUco
-> marker and a 55 mm layout discrepancy. Shall we start by rendering the
-> marker and checking the estimated peg positions against MuJoCo?
-
-The user approved **RGB perception with feedback after each transfer**.
-Start with a camera and marker validation milestone. No perception code
-has been added yet. Keep the successful baseline reproducible.
+- The user ran the offline exporter with the existing `thor-preview` image
+  on the laptop. The ignored `log/approach.json` contains 100 points from
+  the first MTC approach, duration 9.867828 s. See [workflow](ACTIVE_WORKFLOW.md#replay-the-first-mtc-approach-in-mujoco).
+- Headless MuJoCo replay passed with no detected robot contacts. Peak
+  joint error was 0.027°, final TCP tracking error below 0.001 mm relative
+  to the commanded pose in the same model. TCP world XYZ was approximately
+  (159.178, 99.968, 203.004) mm. No ROS action server, grasp, camera,
+  interactive viewer or real hardware was tested in that run.
+- The separate analytical IK regression passed all seven transfers again.
+  The laptop venv now has OpenCV 5.1.0 and detected synthetic ID 4.
+- The two existing unstaged experiments below remain separate. The image
+  predates the planner changes. Docker requires the user's laptop sudo.
+- First check next time is to watch the saved approach with the user.
+  Then plan and export one complete MTC transfer with ordered arm and hand
+  trajectories. Check continuity between stages, keep physics running
+  across stages and evaluate actual grasp and placement without welding.
+  The RGB work below is still pending.
 
 ## State to verify
 
@@ -54,7 +64,7 @@ measurement context. The detailed log includes superseded measurements.
   section. In the same directory, `table-ring-free.jpg` is the latest
   reference. `table-marker-id4.jpg` is an earlier camera position.
   Host OpenCV 4.6 detected ID 4 in both 1280 × 720 images this session.
-  The MuJoCo virtual environment did not contain OpenCV at that check.
+  OpenCV was subsequently added to the MuJoCo environment.
 - `repeat-02/` contains the 21 calibration frames and `validation-01/`
   the 12 held-out views. The local [calibration scripts](camera_calibration/)
   support capture and intrinsic fitting. Checker cells measured 272/9 mm

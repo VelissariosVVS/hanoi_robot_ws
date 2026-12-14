@@ -225,3 +225,31 @@ Ctrl+C in terminal C stops the preview. The domain-43 mock can keep running.
 For the interactive startup above, stop the launch in terminal A with Ctrl+C
 and type `exit` to close the disposable container. For the existing detached
 session, use `docker stop hanoi-thor` from the host when finished.
+
+## Replay the first MTC approach in MuJoCo
+
+In a **laptop terminal** in the workspace root, export one approach using
+the installed Galactic preview image. The script starts an isolated
+container, waits for `/first_ring_approach/plan` and exits. An optional
+image tag argument selects a different local build.
+
+```bash
+bash scripts/export_approach.sh
+```
+
+After **Saved log/approach.json**, replay the file on the **laptop**.
+Omit `--view` for a headless check. If export failed, a previous file may
+still exist.
+
+```bash
+.venv/bin/python simulation/hanoi.py --approach log/approach.json --view
+```
+
+The file contains the arm `JointTrajectory` used in a
+`FollowJointTrajectory` goal. MuJoCo starts at the first waypoint with
+Thor at `let`, interpolates the supplied positions and derivatives at
+2 ms physics steps and holds the last sample at the final step. It
+reports tracking errors and flags detected robot contacts. The commanded
+and achieved TCP use the same MuJoCo model. This checks tracking only.
+No action server runs during replay. Real execution is reserved for the
+ROS 2 arm and hand controller actions described in step 3.
