@@ -8,15 +8,17 @@ import numpy as np
 from scipy.interpolate import BPoly
 
 
-def trajectory(message, arm, model):
+def trajectory(message, arm, model, hand=False):
     urdf = ET.parse(arm / "urdf/myarm_300_pi.urdf")
     names = [
         urdf.find(f".//child[@link='{model.actuator(i).name}']/..").get("name")
         for i in range(7)
     ]
+    if hand:
+        names = [model.joint(model.actuator("grip").trnid[0]).name]
     supplied = message["joint_names"]
     if sorted(supplied) != sorted(names):
-        raise ValueError(f"Expected the seven arm joints, got {supplied}")
+        raise ValueError(f"Expected {names}, got {supplied}")
     order = [supplied.index(name) for name in names]
     times, samples = [], []
     for point in message["points"]:
@@ -27,7 +29,7 @@ def trajectory(message, arm, model):
             values = np.asarray(point.get(field, []), dtype=float)
             if field != "positions" and values.size == 0:
                 continue
-            if values.shape != (7,) or not np.isfinite(values).all():
+            if values.shape != (len(names),) or not np.isfinite(values).all():
                 raise ValueError(f"Invalid {field}")
             derivatives.append(values[order])
         if point.get("effort") or (

@@ -253,3 +253,32 @@ reports tracking errors and flags detected robot contacts. The commanded
 and achieved TCP use the same MuJoCo model. This checks tracking only.
 No action server runs during replay. Real execution is reserved for the
 ROS 2 arm and hand controller actions described in step 3.
+
+## Replay the first complete MTC transfer in MuJoCo
+
+Use a **laptop terminal** in the workspace root. To generate a fresh plan,
+run the following command. This replaces the previous export on success.
+The script builds the local task package inside a disposable offline
+Galactic container, using the existing thor-preview image by default.
+
+```bash
+bash scripts/export_transfer.sh
+```
+
+After **Saved log/transfer.json**, use the following command on the
+**laptop**. Omit `--view` for the headless checks.
+
+```bash
+.venv/bin/python simulation/hanoi.py --transfer log/transfer.json --view
+```
+
+The `first_transfer:=true` preview publishes the ordered arm and hand
+motions on `/first_transfer/plan`. Replay keeps physics running between
+stages and holds the inactive controller's last target. Each stage ends
+on the next 2 ms physics step. A gap above 0.1 mrad between consecutive
+targets for the same controller stops replay. The hand must hold the
+small ring with both fingers through transport. During final lowering,
+the table can take the load. Check the reported ring center errors
+against the 5 mm tolerance. The expected result is the small ring on the
+right peg and both other rings still on the left. No ROS 2 controller
+or hardware runs during replay.

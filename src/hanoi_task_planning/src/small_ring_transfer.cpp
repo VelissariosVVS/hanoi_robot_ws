@@ -150,9 +150,9 @@ bool build_task(mtc::Task& task, const rclcpp::Node::SharedPtr& node,
                 bool approach_only, bool dry_run, const moveit_msgs::msg::PlanningScene& scene_msg,
                 const std::string& start_angles, double peg_clearance,
                 const std::string& initial_pose, bool thor_gripper, double table_z, bool home_only,
-                double home_retreat, bool home_via, double clearance_z)
+                double home_retreat, bool home_via, double clearance_z, bool first_transfer)
 {
-  task.setName(clearance_z != 0.0 ? "Hanoi: vertical clearance test" :
+  task.setName(first_transfer ? "Hanoi: first transfer" : clearance_z != 0.0 ? "Hanoi: vertical clearance test" :
                home_only ? "Hanoi: return home" : approach_only ? "Hanoi: first ring approach" :
                                "Hanoi: all seven transfers (planning only)");
   task.loadRobotModel(node);
@@ -468,6 +468,8 @@ bool build_task(mtc::Task& task, const rclcpp::Node::SharedPtr& node,
     // This predicts the next planning stage; it does not change the live scene.
     source.pop_back();
     destination.push_back(move.ring);
+    if (first_transfer)
+      return false;
   }
 
   if (!stacks[0].empty() || !stacks[1].empty() ||
@@ -533,6 +535,10 @@ int main(int argc, char** argv)
     node->get_parameter("board_removed", board_removed);
     if (board_removed && !home_only)
       throw std::runtime_error("Board-removed mode requires home-only planning");
+    bool first_transfer = false;
+    node->get_parameter("first_transfer", first_transfer);
+    if (first_transfer && (!thor_gripper || approach_only || dry_run || home_only || clearance_z != 0.0))
+      throw std::runtime_error("First transfer requires the loaded Thor scene and no other planning mode");
     const auto scene = check_scene(node, dry_run, table_z, board_removed);
     double peg_clearance = 0.0;
     if (dry_run)
@@ -546,7 +552,7 @@ int main(int argc, char** argv)
       node->get_parameter("initial_pose", initial_pose);
     const bool include_initial_move =
         build_task(task, node, approach_only, dry_run, scene, start_angles, peg_clearance, initial_pose,
-                   thor_gripper, table_z, home_only, home_retreat, home_via, clearance_z);
+                   thor_gripper, table_z, home_only, home_retreat, home_via, clearance_z, first_transfer);
     if (home_only && !include_initial_move)
       throw std::runtime_error("Measured start is already at " + initial_pose);
     const bool solved = task.plan(1);
@@ -556,7 +562,7 @@ int main(int argc, char** argv)
       result = 1;
     } else {
       task.introspection().publishSolution(*task.solutions().front());
-      if (approach_only || home_only || dry_run || clearance_z != 0.0) {
+      if (first_transfer || approach_only || home_only || dry_run || clearance_z != 0.0) {
         moveit_task_constructor_msgs::msg::Solution solution;
         const auto& best = *task.solutions().front();
         best.fillMessage(solution);
@@ -570,7 +576,8 @@ int main(int argc, char** argv)
             plan.trajectory.push_back(segment.trajectory);
         }
         const bool two_part_return = home_retreat > 0.0 || home_via;
-        if (plan.trajectory.size() != (dry_run ? 42u + include_initial_move : 1u + two_part_return))
+        if (first_transfer ? plan.trajectory.empty() :
+            plan.trajectory.size() != (dry_run ? 42u + include_initial_move : 1u + two_part_return))
           throw std::runtime_error("Unexpected number of motion stages in preview");
         if (two_part_return) {
           auto& first = plan.trajectory.front().joint_trajectory;
@@ -586,13 +593,13 @@ int main(int argc, char** argv)
           plan.trajectory.pop_back();
         }
         preview_publisher = node->create_publisher<moveit_msgs::msg::DisplayTrajectory>(
-            dry_run ? "/seven_transfer_dry_run/plan" : "/first_ring_approach/plan",
+            first_transfer ? "/first_transfer/plan" : dry_run ? "/seven_transfer_dry_run/plan" : "/first_ring_approach/plan",
             rclcpp::QoS(1).transient_local());
         preview_publisher->publish(plan);
       }
       RCLCPP_INFO(node->get_logger(), "%s planned for preview.",
                   clearance_z > 0.0 ? "Clearance lift" : clearance_z < 0.0 ? "Clearance descent" :
-                  home_only ? "Return home" : approach_only ? "First ring approach" : "All seven transfers");
+                  first_transfer ? "First transfer" : home_only ? "Return home" : approach_only ? "First ring approach" : "All seven transfers");
     }
     RCLCPP_INFO(node->get_logger(), "Keep this node running for RViz inspection. Ctrl+C to exit.");
   } catch (const std::exception& error) {

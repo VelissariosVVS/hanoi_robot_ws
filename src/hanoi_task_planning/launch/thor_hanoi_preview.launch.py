@@ -48,6 +48,7 @@ def generate_launch_description():
             "test_lift": ParameterValue(LaunchConfiguration("test_lift"), value_type=float),
             "board_removed": ParameterValue(LaunchConfiguration("board_removed"), value_type=bool),
             "home_retreat": ParameterValue(LaunchConfiguration("home_retreat"), value_type=float),
+            "first_transfer": ParameterValue(LaunchConfiguration("first_transfer"), value_type=bool),
             "approach_only": ParameterValue(LaunchConfiguration("approach_only"), value_type=bool),
             "thor_approach_yaw": ParameterValue(
                 LaunchConfiguration("thor_approach_yaw"), value_type=float,
@@ -68,6 +69,8 @@ def generate_launch_description():
                               description="Gripper mounting rotation around the flange Z axis in radians"),
         DeclareLaunchArgument("thor_approach_yaw", default_value="0.0",
                               description="First Thor grasp yaw in radians in approach_only mode"),
+        DeclareLaunchArgument("first_transfer", default_value="false",
+                              description="Plan the complete first small-ring transfer only"),
         DeclareLaunchArgument("approach_only", default_value="false",
                               description="Plan only the first approach from measured joint angles"),
         DeclareLaunchArgument("home_only", default_value="false",

@@ -20,10 +20,11 @@ def main():
     os.dup2(sys.stderr.fileno(), sys.stdout.fileno())
     rclpy.init()
     node = rclpy.create_node("export_first_approach")
+    transfer = "--transfer" in sys.argv
     plans = []
     node.create_subscription(
         DisplayTrajectory,
-        "/first_ring_approach/plan",
+        "/first_transfer/plan" if transfer else "/first_ring_approach/plan",
         lambda msg: plans.append(msg),
         QoSProfile(depth=1, durability=DurabilityPolicy.TRANSIENT_LOCAL),
     )
@@ -35,7 +36,7 @@ def main():
             "thor_hanoi_preview.launch.py",
             "rviz:=false",
             "plan:=true",
-            "approach_only:=true",
+            "first_transfer:=true" if transfer else "approach_only:=true",
             "start_angles:=-2.02 12.21 9.40 -42.36 -4.21 -114.87 -46.66",
         ]
     )
@@ -43,14 +44,22 @@ def main():
         deadline = time.monotonic() + 240
         while not plans:
             if launch.poll() is not None or time.monotonic() >= deadline:
-                raise RuntimeError("No approach published. Check the planner log.")
+                raise RuntimeError("No trajectory published. Check the planner log.")
             rclpy.spin_once(node, timeout_sec=0.5)
         segments = plans[0].trajectory
-        if len(segments) != 1 or segments[0].multi_dof_joint_trajectory.points:
-            raise ValueError("Expected one fixed-base arm trajectory")
-        goal = FollowJointTrajectory.Goal()
-        goal.trajectory = segments[0].joint_trajectory
-        json.dump(message_to_ordereddict(goal.trajectory), output, allow_nan=False)
+        if not segments or (not transfer and len(segments) != 1):
+            raise ValueError("Unexpected number of motion stages")
+        goals = []
+        for segment in segments:
+            if (
+                segment.multi_dof_joint_trajectory.points
+                or not segment.joint_trajectory.points
+            ):
+                raise ValueError("Expected fixed-base joint trajectories")
+            goal = FollowJointTrajectory.Goal()
+            goal.trajectory = segment.joint_trajectory
+            goals.append(message_to_ordereddict(goal.trajectory))
+        json.dump(goals if transfer else goals[0], output, allow_nan=False)
         output.close()
     finally:
         if launch.poll() is None:

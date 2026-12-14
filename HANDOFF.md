@@ -19,11 +19,22 @@ Keep hardware offline unless explicitly requested.
   The laptop venv now has OpenCV 5.1.0 and detected synthetic ID 4.
 - The two existing unstaged experiments below remain separate. The image
   predates the planner changes. Docker requires the user's laptop sudo.
-- First check next time is to watch the saved approach with the user.
-  Then plan and export one complete MTC transfer with ordered arm and hand
-  trajectories. Check continuity between stages, keep physics running
-  across stages and evaluate actual grasp and placement without welding.
-  The RGB work below is still pending.
+- The user watched the approach and exported the first complete transfer
+  with `bash scripts/export_transfer.sh`. The workspace rim-grasp planner
+  produced 10 arm and hand segments. Headless replay of the ignored file
+  `log/transfer.json` passed in 60.380 simulated seconds. Peak arm tracking
+  error was 0.036°. Two-sided contact held through all 7790 carry steps.
+  The table supplied positive contact force on all 20 lowering steps with
+  one finger off the ring. Small ring center error was 0.26 mm on the right
+  peg. Medium and large remained on the left. Stage boundaries differed by
+  up to 0.091 mrad. Replay accepts up to 0.1 mrad without editing commands.
+  Synthetic tests rejected a missed grasp and discontinuous arm start.
+- First check is to watch the saved transfer on the laptop with
+  `.venv/bin/python simulation/hanoi.py --transfer log/transfer.json --view`.
+  See [workflow](ACTIVE_WORKFLOW.md#replay-the-first-complete-mtc-transfer-in-mujoco).
+  Then test the next transfer in continuous physics. A complete seven-move
+  MTC solution, ROS 2 controller execution, camera feedback and physical
+  validation remain open.
 
 ## State to verify
 
